@@ -1,0 +1,439 @@
+:root {
+    --bgcolor: #121113;
+    --bglight: rgba(35, 32, 37, 0.94);
+    --text: #F7F7F2;
+    --hover: #413333;
+    --glow: #ffffff;
+    --glow-rgb: 255, 255, 255;
+    --muted: rgba(247, 247, 242, 0.62);
+    --card-bg: linear-gradient(145deg, rgba(35, 35, 38, 0.98), rgba(18, 18, 20, 0.98) 52%, rgba(29, 29, 32, 0.98));
+    --surface: rgba(255, 255, 255, 0.055);
+    --avatar-border: rgba(35, 32, 37, 0.94);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: var(--bgcolor);
+    color: var(--text);
+    transition: background-color 0.4s, color 0.4s;
+}
+
+#net {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 20px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 2;
+}
+
+.mode_button {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: var(--text);
+    background: var(--bglight);
+    border: 0;
+    border-radius: 50%;
+    font-size: 23px;
+    box-shadow: 0 0 12px rgba(var(--glow-rgb), 0.2);
+    transition: 0.25s ease;
+}
+
+.mode_button:hover {
+    background: var(--hover);
+    box-shadow: 0 0 20px rgba(var(--glow-rgb), 0.48);
+    transform: translateY(-2px);
+}
+
+.button_cursor { cursor: pointer; }
+
+.nav-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 175px;
+    height: 42px;
+    padding: 0 15px;
+    background: var(--bglight);
+    border: 1px solid rgba(var(--glow-rgb), 0.32);
+    border-radius: 10px;
+    box-shadow: 0 0 14px rgba(var(--glow-rgb), 0.16);
+}
+
+.nav-title h1 { font-size: 1.1rem; font-weight: 400; }
+.invis-a { color: var(--text); text-decoration: none; }
+
+.page-content {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 92px 20px 36px;
+}
+
+.center-square {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0;
+    width: min(560px, 92vw);
+    min-height: 0;
+    padding: 54px 46px;
+    overflow: hidden;
+    text-align: center;
+    background:
+        linear-gradient(145deg, rgba(35, 35, 38, 0.97), rgba(18, 18, 20, 0.97) 52%, rgba(29, 29, 32, 0.97));
+    border: 1px solid rgba(var(--glow-rgb), 0.82);
+    border-radius: 26px;
+    box-shadow:
+        0 0 0 1px rgba(var(--glow-rgb), 0.22),
+        0 0 18px rgba(var(--glow-rgb), 0.34),
+        0 0 48px rgba(var(--glow-rgb), 0.2),
+        inset 0 0 28px rgba(var(--glow-rgb), 0.07),
+        0 24px 70px rgba(0, 0, 0, 0.42);
+    transition: background-color 0.5s, color 0.5s, box-shadow 0.4s, border-color 0.4s;
+    animation: card-fade-in 0.9s ease-out both, card-pulse 4s ease-in-out 0.9s infinite;
+}
+
+.profile-glow {
+    position: absolute;
+    z-index: -1;
+    top: -160px;
+    left: 50%;
+    width: 390px;
+    height: 300px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse, rgba(var(--glow-rgb), 0.23), transparent 68%);
+    pointer-events: none;
+}
+
+.avatar-wrap {
+    width: 142px;
+    height: 142px;
+    padding: 5px;
+    margin-bottom: 25px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--glow), var(--muted), var(--glow));
+    box-shadow: 0 0 14px rgba(var(--glow-rgb), 0.65), 0 0 34px rgba(var(--glow-rgb), 0.32);
+}
+
+.avatar, .avatar-fallback {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bglight);
+}
+
+.avatar-fallback {
+    display: none;
+    place-items: center;
+    background: linear-gradient(145deg, #55585e, #25262a);
+    color: #fff;
+    font-size: 2.3rem;
+    letter-spacing: 2px;
+}
+
+.identity { display: flex; flex-direction: column; align-items: center; }
+.eyebrow, .links-label {
+    color: var(--glow);
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    font-weight: 400;
+}
+
+.identity h2 {
+    margin-top: 10px;
+    font-size: clamp(2rem, 6vw, 2.65rem);
+    font-weight: 400;
+    letter-spacing: -1px;
+    text-shadow: 0 0 18px rgba(var(--glow-rgb), 0.42);
+}
+
+.email-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 0.94rem;
+    text-decoration: none;
+    transition: color 0.2s, text-shadow 0.2s;
+}
+
+.email-link:hover {
+    color: var(--text);
+    text-shadow: 0 0 12px rgba(var(--glow-rgb), 0.75);
+}
+
+.section-rule {
+    width: 76%;
+    height: 1px;
+    margin: 35px 0 28px;
+    background: linear-gradient(90deg, transparent, rgba(var(--glow-rgb), 0.8), transparent);
+    box-shadow: 0 0 10px rgba(var(--glow-rgb), 0.55);
+}
+
+.social-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    min-height: 58px;
+    padding: 12px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.035);
+    border: 0;
+    border-radius: 50%;
+    text-decoration: none;
+    box-shadow: inset 0 0 12px rgba(var(--glow-rgb), 0.035);
+    transition: transform 0.22s ease, background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.social-link i { color: var(--glow); font-size: 1.35rem; }
+.social-link span { font-size: 0.92rem; }
+
+.social-link:hover {
+    transform: translateY(-3px);
+    background: rgba(var(--glow-rgb), 0.12);
+    border-color: #ffffff;
+    box-shadow: 0 0 17px rgba(var(--glow-rgb), 0.24), inset 0 0 12px rgba(var(--glow-rgb), 0.08);
+}
+
+.card-footer {
+    margin-top: auto;
+    padding-top: 36px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+}
+
+@keyframes card-fade-in {
+    from { opacity: 0; transform: translateY(18px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes card-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 1px rgba(var(--glow-rgb), 0.2), 0 0 18px rgba(var(--glow-rgb), 0.3), 0 0 44px rgba(var(--glow-rgb), 0.16), inset 0 0 28px rgba(var(--glow-rgb), 0.06), 0 24px 70px rgba(0,0,0,0.42);
+    }
+    50% {
+        box-shadow: 0 0 0 1px rgba(var(--glow-rgb), 0.32), 0 0 26px rgba(var(--glow-rgb), 0.48), 0 0 62px rgba(var(--glow-rgb), 0.25), inset 0 0 34px rgba(var(--glow-rgb), 0.1), 0 24px 70px rgba(0,0,0,0.42);
+    }
+}
+
+.themable { transition: background-color 0.5s, color 0.5s, border-color 0.4s; }
+
+@media (max-width: 600px) {
+    .navbar { padding: 14px; }
+    .nav-title { min-width: 145px; }
+    .page-content { padding: 82px 14px 24px; }
+    .center-square {
+        width: min(100%, 500px);
+        min-height: 0;
+        padding: 42px 25px;
+    }
+    .avatar-wrap { width: 122px; height: 122px; }
+}
+
+@media (max-width: 360px) {
+    .center-square { padding-inline: 17px; }
+    .social-links { gap: 9px; }
+    .social-link { gap: 7px; padding: 10px 6px; }
+    .social-link span { font-size: 0.82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* Icon-only social links */
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    margin-top: 23px;
+}
+
+.social-link {
+    width: 62px;
+    min-height: 62px;
+    padding: 0;
+    border-radius: 16px;
+    font-size: 0;
+}
+
+.social-link i {
+    color: var(--glow);
+    font-size: 1.65rem;
+    text-shadow: 0 0 8px rgba(var(--glow-rgb),0.45), 0 0 18px rgba(var(--glow-rgb),0.25);
+}
+
+.social-link span {
+    display: none;
+}
+
+.social-link:hover i {
+    text-shadow: 0 0 10px var(--glow), 0 0 24px rgba(var(--glow-rgb),0.55);
+}
+
+.email-link i {
+    color: #fff;
+    text-shadow: 0 0 8px rgba(var(--glow-rgb),0.45), 0 0 18px rgba(var(--glow-rgb),0.25);
+}
+
+@media (max-width: 420px) {
+    .social-links { gap: 12px; }
+    .social-link { width: 56px; min-height: 56px; }
+}
+
+
+/* Contact text and Snake game button */
+.email-link {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    letter-spacing: 0.1px;
+}
+
+.snake-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    margin-top: auto;
+    width: 58px;
+    height: 58px;
+    padding: 0;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.055);
+    border: 0;
+    border-radius: 50%;
+    text-decoration: none;
+    font-family: 'Inter', sans-serif;
+    font-size: 0;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    box-shadow: 0 0 12px rgba(255,255,255,0.14), inset 0 0 10px rgba(255,255,255,0.035);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.snake-button i {
+    font-size: 1.55rem;
+}
+
+.snake-button:hover {
+    transform: translateY(-3px);
+    background: rgba(255,255,255,0.13);
+    box-shadow: 0 0 18px rgba(255,255,255,0.34), 0 0 34px rgba(255,255,255,0.14);
+}
+
+/* Keep social links as clean, borderless icons in both themes. */
+.social-link {
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+.social-link:hover {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.snake-button {
+    width: 38px;
+    height: 38px;
+    min-height: 38px;
+    background: transparent;
+    box-shadow: none;
+}
+.snake-button i { font-size: 1.2rem; }
+.snake-button:hover { background: transparent; box-shadow: none; }
+
+
+
+/* Theme-aware card, text, and controls. */
+.center-square {
+    background: var(--card-bg);
+    color: var(--text);
+}
+
+.center-square .identity h2,
+.center-square .email-link,
+.center-square .social-link,
+.center-square .social-link i,
+.center-square .social-link span,
+.center-square .card-footer,
+.center-square .eyebrow,
+.center-square .links-label {
+    color: var(--text);
+}
+
+.center-square .email-link {
+    opacity: 1;
+    text-shadow: 0 0 10px rgba(var(--glow-rgb), 0.18);
+}
+
+.mode_button {
+    color: var(--text);
+}
+
+.avatar {
+    border-color: var(--bglight);
+}
+
+.social-link i,
+.email-link i {
+    color: var(--glow);
+    text-shadow: 0 0 8px rgba(var(--glow-rgb), 0.45), 0 0 18px rgba(var(--glow-rgb), 0.25);
+}
+
+.snake-button {
+    color: var(--text);
+    background: transparent;
+    box-shadow: none;
+}
