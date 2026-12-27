@@ -1,5 +1,5 @@
 const headerElem = document.getElementById("header");
-const headerTargetText = "infinitycode";
+const headerTargetText = "Emil Mehri";
 
 const darkMode = {
     bgcolor: "#121113",
